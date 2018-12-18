@@ -1,1 +1,1 @@
-# Day 2 Notes
+Some notes!
