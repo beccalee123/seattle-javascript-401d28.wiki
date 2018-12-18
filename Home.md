@@ -1,0 +1,1 @@
+Welcome to my seattle-javascript-401d28 wiki! Here, I'll be sharing my responses to our readings and notes from this course.
