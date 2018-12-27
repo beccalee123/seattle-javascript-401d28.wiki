@@ -1,5 +1,6 @@
 ## To-do
 - [ ] update image links in arrays READMEs
+- [ ] create code sandbox account
 
 
 ## Lightning Talks
@@ -105,3 +106,34 @@ function handleSave(payload) {
   events.emit('updated', payload);
 }
 ```
+- Writing this modularly is advantageous for testings. It helps us see if each piece works, rather than having to look at the entire codebase
+
+## ??? Driven Development
+- EDD = Event Driven Development
+  - This is a "style" and "pattern." Essentially an architectural style.
+  - Issues:
+    - If an event isn't heard, what do we do?
+    - Might need to add in a requirement to be heard
+- TDD = Test Driven Development
+  - Unit testing: does this function ALWAYS work the way I expect?
+  - Integration testing: does my module work with other modules?
+  - Acceptance testing: does the app work as intended? i.e. if I click this link does the thing I'm expecting happen?
+  - TDD is best used on already written code/ when you're refactoring. 
+  - A process of testing
+- BDD = Behavior Driven Development
+  - More user-centric
+  - A style of testing
+- ATDD = Acceptance Test Driven Development
+  - More user-centric
+  - A style of testing
+
+## Lab
+- We'll read and write files using event handlers and buffers
+- Today we won't worry about whether or not our events are being heard
+- See lab org for instructions
+- Test the event handlers, not the events themselves
+- Using spies: need to research this part. Jest makes it easy (check the docs)
+- For code challenge, make a new repo called warmups
+  - Every day make a new branch with that date
+- For design challenge, pretty much will fork on code sandbox (check that your URL changed, work there. Don't need to use github. You can if you want, though)
+- 
