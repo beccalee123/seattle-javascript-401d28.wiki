@@ -9,10 +9,10 @@ Work on lightning talk! Assignment here: https://canvas.instructure.com/courses/
 
 ## Warm Ups & Design Challenges
 - We start these this week!
-- At the beginning we'll take 45 minutes to 1.5 hours on these initially
+- At the beginning, we'll take 45 minutes to 1.5 hours on these initially
 - But they'll be the same every week so we'll get much much faster!
 - Design challenges are due before the next class
-- Suggested work flow: warmup, code challenge, design challenge(split this up- no need to do all in one go), lab.
+- Suggested workflow: warmup, code challenge, design challenge(split this up- no need to do all in one go), lab.
 - A lot of our labs this week will be refactoring
 - Weekend labs will always be paired and should take about 8 hours
 
@@ -25,9 +25,9 @@ Work on lightning talk! Assignment here: https://canvas.instructure.com/courses/
 - Can be messy and nonlinear. It just kinda sits there not doing much.
 - Modularizing code can be helpful, and writing functions separate from event listeners helps clean up your code and make it easier to follow (listeners at top, then functions).
   - May make sense to do a file for all the things you want to do and one that does them
-  - Could also make sense to put spans all in one folders and as in another.
+  - Could also make sense to put spans all in one folder and as in another.
   - The modularization is essentially dealer's choice. There isn't a correct way (unless your company wants a specific way)
-- Caches are largely event driven
+- Caches are largely event-driven
 
 ### Event Demo
 Node Event Docs: https://nodejs.org/api/events.html
@@ -54,4 +54,54 @@ function wakeMeUp(payload){ // payload is data that neither party cares about. I
 // {payload: {time: '6am'}}
 
 ```
-- Emitting events and hearing events are the basic tenets of event driven development 
+- Emitting events and hearing events are the basic tenets of event-driven development 
+- Emitters pretty much just scream over the mountain tops, "do the thing!"
+
+### Modularized event demo
+file 1: app.js
+```
+'use strict';
+
+const events = require('./events.js');
+const logger = require('./logger.js');
+const cache = require(./cache.js');
+
+events.emit('saved', {id:77});
+```
+file 2: logger.js < this file's job is to log stuff!
+```
+'use strict';
+
+const events = require('./events.js');
+
+events.on('saved', log);
+events.on('deleted', log);
+
+function wakeMeUp(payload) {
+  let time = new Date();
+  console.log({time, payload});
+}
+```
+file 3: event.js
+```
+'use strict';
+
+const EE = require('events');
+
+const events = new EE();
+
+module.exports = events;
+```
+file 4: cache.js
+```
+'use strict';
+
+const events = require('./events.js');
+
+events.on('saved', wakeMeUp);
+
+function handleSave(payload) {
+  console.log('Record ${payload.id} was saved');
+  events.emit('updated', payload);
+}
+```
