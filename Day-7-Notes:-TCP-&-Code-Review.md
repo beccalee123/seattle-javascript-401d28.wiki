@@ -130,3 +130,5 @@ server.listen(port, () => {
 - On mac, connect with `nc localhost 3000`. `nc` lets you connect with other servers?
 
 ## Today's Lab
+- Fire up, make other commands, then work on modularizing
+- We will do a LOT of modularizing in this course
