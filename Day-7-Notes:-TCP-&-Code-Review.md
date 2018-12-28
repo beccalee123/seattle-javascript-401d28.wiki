@@ -43,6 +43,90 @@ Helpful links:
     - The first part sent over is typically meta data
     - TCP works with buffers!
 
-## Today's Lab:
+## Lab Demo:
 - We'll write a chat app using TCP
 - We'll have to take a buffer, deconstruct it, and then tell it what to do
+- Will need to npm install uuid (creates a unique id for each person who goes into the chatroom)
+- Will use nodemon to run
+```
+'use strict';
+
+const uuid = require('uuid/v4'); //need to install
+const net = require('net'); //included with node
+const EventEmitter = require('events'); //included with node
+
+const port = process.env.PORT | 3000;
+const server = net.createServer();
+
+const socketPool = {} // everyone who connects with be given a socket. Two people who connect will have a socket that allows them to share info with each other
+const commands = {}; // when a commmand is given this has something that will handle it
+
+server.on('connection', ((socket) => {
+  let id = uuid();
+  socketPool[id] = {
+    id: id,
+    nickname: `User-${id}`,
+    socket: socket,
+  };
+  console.log('connection from', socket.id); //could delete after top portion of this function is written
+  socket.on('data', (buffer) => {
+    console.log(buffer);
+    console.log(buffer.toString());
+    dispatchAction(id, buffer);
+  });
+});
+
+const dispatchAction = (userid, buffer) => {
+  let entry = parse(buffer);
+  if(entry && typeof commands[entry.command] === 'function') {
+    commands[entry.command](entry, userid);
+  }
+}
+
+const parse = (buffer) => {
+  console.log(buffer.toString());
+  let text = buffer.toString().trim(); // trim gets rid of the return character in the buffer
+  if(! text.startsWith('@')) {return null;}
+  let [command, payload] = text.split(/\s+(.*)/); // this regex handles before and after the white space. Will split from that point. It will give you the first thing, and then everything after the space.
+  let [target, message] = payload.split(/\s+(.*)/);
+  console.log({command});
+  console.log({payload});
+  console.log({target});
+  console.log({message});
+  return {commande, payload, target, message}; // this object will return key value pairs
+};
+
+commands['@all'] = (data, userid) => { //this is an object with properties we can call
+  console.log(data);
+  console.log(userid);
+  for(let connection in socketPool) {
+    let user = socketPool[connection];
+    user.socket.write(`<${socketPool[userid].nickname}>: ${data.payloaf}\n`);
+  }
+};
+
+commands['@nick'] = (data.userid) => { // command to create a nickname
+  socketPool[userid].nickname = data.target; //target is always the first word after the event
+  socketPoll[userid].socket.write(`you are now known as ${data.target}`);
+}
+
+// People will connect X
+  // give them an id X
+  // put them in some kind of a list X
+
+// People will talk
+  // Consume packets of data < this is the main point of this assignment
+  // Interpret what they meant
+  // @nickname Fred would find this person
+  // @all Hi there would send this message to everyone
+  // Do something cool
+  // Either messing with the list or...
+  // Sending out the words
+
+server.listen(port, () => {
+  console.log('server up on', port);
+});
+```
+- On mac, connect with `nc localhost 3000`. `nc` lets you connect with other servers?
+
+## Today's Lab
