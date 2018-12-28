@@ -132,3 +132,54 @@ server.listen(port, () => {
 ## Today's Lab
 - Fire up, make other commands, then work on modularizing
 - We will do a LOT of modularizing in this course
+
+## Object Spread Demo
+```
+'use strict';
+
+//Object by reference and spread
+
+let people = ['john', 'cathy'];
+
+let peopleCopy = [...people];
+
+
+let peopleCopyInPlace = people;
+
+peopleCopyInPlace.push('Zach');
+
+console.log(people);
+console.log(peopleCopy); //this is a copy of the people array. New data gets pushed to the actual array, but the copy array (spread) stays untouched.
+
+let peopleCopy2 = [...people, 'Zach'];
+// ^ the above would manipulate the copy in place
+
+//In functions:
+
+function test(id, ...stuff){
+  console.log(id);
+  console.log(stuff);
+}
+
+test(77, 'John', 'Cathy', 'Zach');
+
+let family = {
+  people: ['john', 'cathy', 'zach'],
+  pet: 'Rosie',
+  cars: ['Terrain', 'Mazda']
+}
+
+let familyCopy = {...family};
+
+console.log(familyCopy);
+console.log(family);
+
+let familyCopy = {...family, pet: 'Rocky'} // this would change the pet in the object, so Rosie would be replaced with Rocky
+
+let familyCopy = {... family, pet: 'Rocky', cars: [...family.cars, 'Ford']}; //would add an item to the array within the object
+
+let familyCopy = {...family, house:'not paid for'}; // would add a new property
+
+let familyCopy = {...family, pet:['Rosie', 'Rocky']}; // would add Rocky & Rosie to an array and replace the single property of Rosie in the object
+
+```
