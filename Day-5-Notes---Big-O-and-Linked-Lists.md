@@ -1,8 +1,3 @@
-Reminder:
-
-//review video for code review of yesterday's lab//
-
-
 ## Big O
 - Big O is a fancy way of measuring operational complexity 
 - It measures along two axes: time and space
