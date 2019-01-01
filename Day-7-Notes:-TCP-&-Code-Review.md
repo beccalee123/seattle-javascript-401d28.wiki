@@ -1,6 +1,5 @@
 ## Code Review
-- repl link: **TODO: add link**
-- see video for CSS: **TODO: add link**
+- see video for CSS: https://www.youtube.com/watch?v=9h1dreeYpyw&index=23&list=PLVngfM2hsbi-5O_PFlsIe41qUbzMEzpD1&t=0s or https://www.youtube.com/watch?v=gw4FBBbG8wg&list=PLVngfM2hsbi-kJH9daenyDavZ-zErnhHL&index=23&t=0s (no sound)
 CSS Notes:
 - Main never contains content itself, it's a container FOR content
 - For the warmup we should always start from the beginning
@@ -23,7 +22,7 @@ Helpful links:
 - https://sass-lang.com/
 
 ## Yesterday's Lab:
-- Review the video! **TODO: add video link**
+- Review the video! https://www.youtube.com/watch?v=FyuxujRfuBs&index=25&list=PLVngfM2hsbi-5O_PFlsIe41qUbzMEzpD1&t=0s or https://www.youtube.com/watch?v=S8xT6bPjQDg&list=PLVngfM2hsbi-kJH9daenyDavZ-zErnhHL&index=22&t=0s (no sound)
 - Refactoring and modularizing to extremely small pieces is important for testing. Need to revisit!
 - Should add `spy.mockRestore();` to testing
 - Subscribers = loggers
