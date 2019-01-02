@@ -38,21 +38,95 @@
     - These apps run separately from the server. Anyone can connect, send a message, and disconnect
 
 ## Demo
-Do an install to write the client and the server `npm i socket.io socket.io-client`
+Do an install to write the client and the server and add faker `npm i socket.io socket.io-client faker`
 
 server.js
-```
-'use strict;
+```javascript
+'use strict';
 
 //create server that listens on port 3000
 const io = require('socket.io')(3000);
 
 //when we connect, socket id is assigned. When socket says speak, emit out a message to everyone connected, except the person who wrote it.
 io.on('connection', (socket) => {
-  console.log('New Connection, socket.id);
+  console.log('New Connection', socket.id);
   socket.on('speak', () => {
     console.log({payload});
     socket.broadcast.emit('message', payload);
   })
 })
 ```
+logger.js
+```javascript
+'use strict';
+
+const io = require('socket.io-client');
+
+//this connects it to the server, but this code is separate from the server
+const socket = io.connect('http://localhost:3000');
+
+socket.on('message', (payload) => {
+  console.log('heard', payload);
+})
+```
+app.js
+```javascript
+'use strict';
+
+const io = require('socket.io-client');
+const socket = io.connect('http://localhost:3000');
+const faker - require('faker');
+
+// this will emit speak every 750 seconds. Server will hear speak and emit message, logger will log stuff out
+setInterval( () => {
+  socket.emit('speak', faker.hacker.phrase());
+}, 750);
+
+```
+- Client inputs info, server updates database, db server emits update, if the client cares about it, the db emission will trigger an update to the client
+- User does and update > web server > DB > emit change > Qserver hears > on(update), emit (change) > log server hears event > on(change) > logs it
+- This is similar to our last lab, but it breaks up the executables so it can work with different physical locations.
+- This will be similar to the Day 6 lab
+- We're missing the security layer to actually be able to do this, but if we had SSL certificates it would work. If we deployed to heroku it would work, tho
+
+## Today's Warmup
+- Today we will ONLY do the linked lists portion
+- Bring in a linked list, add things to the list, write a function that goes over the linked list and prints the values
+- We will basically build a list and traverse with a while loop to print it. But we can use the add functionality from our linked list dsa file
+
+Basically do the below code:
+```
+'use strict';
+const LL = require('file path to linkedlist file');
+let list  = new LL();
+list.add('john');
+list.add('...');
+
+let current = list.head;
+while(current.next){
+  console.log(current.value);
+  current = current.next;
+}
+
+console.log(current.value);
+```
+## Today's Design Challenge
+- We'll be using mixins today. They look like this:
+```
+@mixin radius($howMuch) {
+  border-radius: $howMuch;
+}
+```
+.... then
+```
+main {
+  div{
+    display: flex;
+    @include radius(2px);
+  }
+}
+```
+- They are basically functions written for CSS
+- A great usecase would be to standardize the font size/weight/etc for each header size
+- They essentially become a library you can use!
+- For today, we can borrow a number of these, but can also build some of our own
