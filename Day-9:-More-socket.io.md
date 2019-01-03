@@ -9,3 +9,12 @@
 ## Tips for lightning talks:
 - Keep text minimal > people will read rather than listen
 - Use images whenever possible to help people understand
+
+## Code Review:
+- **TODO: ADD VIDEO LINK**
+- Broadcast.emit is used so everyone but you receives the event
+- Emit on its own goes to everyone, including you.
+- The server, the logger, and the app all operate on their own so we don't need to import the files. JUST the libraries we use.
+- Can be used as a hub for activity.
+- For example, with bookapp, the save function could be logged in logger. If the db changes and the cache needs to be cleared it needs to hear the event and rerun, etc. 
+- 
