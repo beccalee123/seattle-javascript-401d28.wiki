@@ -5,3 +5,7 @@
 - Robustness: Used to describe how well a computer system or algorithm can handle malfunctions or mistakes in the codebase
 - A class should only have one reason to change
 - Basically shoots to have each function do just one thing
+
+## Tips for lightning talks:
+- Keep text minimal > people will read rather than listen
+- Use images whenever possible to help people understand
