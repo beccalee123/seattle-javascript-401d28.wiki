@@ -228,3 +228,14 @@ class Queue {
 - Essentially we're building a communications system
 - The q server will be the crux of this lab
 (**WATCH THE VIDEO FOR THIS. NOTES AREN'T CLEAR**)
+
+## What the Q Server does:
+- Knowing that there could be thousands of clients and thousands of event types, can't possibly handle them all at once.
+- You can join the network queue and essentially subscribe to the specific event categories they care about
+- We'll be creating a server and a file that the server will use?
+- We can use the same basic structure from John's example, then later we can update
+- Hard code first, .ENV later!
+- The server will dynamically account for namespaces
+- The publisher will publish into one of the Qs with the event type and related data
+- We'll run all this stuff similarly to how we've been doing our other lab this week (open terminal, run each file in a different window or tab)
+- Publisher is just there to trigger stuff
