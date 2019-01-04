@@ -40,12 +40,12 @@ let fetchPeopleWithPromises = () => {
         return names;
       })
   })
-}
+  .catch(console.error);
+};
 
 fetchPeopleWithPromises()
   .then(people => console.log('Promise', people));
 
-//NOTE: when we do this we would need to add .catch statements
 ```
 Async & Await version
 ```javascript
@@ -53,21 +53,23 @@ Async & Await version
 
 const superagent = require('superagent');
 
-let fetchPeopleWithAsync = async () => {
-  let peopleSet = await superagent.get('https://swapi.co/api/people');
-  let people = (peopleSet.body && peopleSet.body.results) || []; // people will be either body & results, or an empty array in case we don't get results.
-  let peopleRequests = people.map((person) => {
-    return superagent.get(person.url);
-  });
-  let swapiNames = await Promise.all(peopleRequests)
-    .then(people => {
-      let names = [];
-      for(let data of people) {
-        names.push(data.body.name);
-      }
-      return names
+try{
+  let fetchPeopleWithAsync = async () => {
+    let peopleSet = await superagent.get('https://swapi.co/api/people');
+    let people = (peopleSet.body && peopleSet.body.results) || []; // people will be either body & results, or an empty array in case we don't get results.
+    let peopleRequests = people.map((person) => {
+      return superagent.get(person.url);
     });
-  return swapiNames;
+    let swapiNames = await Promise.all(peopleRequests)
+      .then(people => {
+        let names = [];
+        for(let data of people) {
+          names.push(data.body.name);
+        }
+        return names
+      });
+    return swapiNames;
+  }catch(error) {console.error('There was a problem', error);}
 };
 
 fetchPeopleWithAsync()
