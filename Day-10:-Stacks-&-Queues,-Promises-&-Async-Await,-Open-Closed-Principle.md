@@ -239,3 +239,7 @@ class Queue {
 - The publisher will publish into one of the Qs with the event type and related data
 - We'll run all this stuff similarly to how we've been doing our other lab this week (open terminal, run each file in a different window or tab)
 - Publisher is just there to trigger stuff
+- Testing:
+  - You can test the class?
+  - You can test a function
+  - You can't test if your event was heard
