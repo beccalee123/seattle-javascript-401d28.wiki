@@ -77,3 +77,110 @@ fetchPeopleWithAsync()
 ```
 - We can use the code editor debugger to inspect what we're receiving by adding a breakpoint
 - We can do our warmups AFTER lab. Don't need to squeeze them in before. They're practice.
+
+## Stacks & Queues
+- With the JS event loop, stack is the call, queue is the callback.
+- We will be building stacks and queues using linked lists
+- These are processors, not storers
+### Stacks 
+- You can push onto the stack and pop off of the stack
+- LIFO
+- Peek shows you what's at the top
+- 0(1) since you only ever work with the top item. The only operation is popping something off. You never can look in the stack.
+### Queues
+- FIFO
+- Can enqueue (add)
+- Can dequeue (take something off)
+- Peek (see the item at the top)
+- Front = what's about to come off
+- Rear = last thing added/last to come off
+### Demo
+Demo is with arrays for ease of explanation
+Stacks
+```javascript
+'use strict';
+
+class Stack{
+  constructor() {
+    this.stack = new Array();
+    this.top = null;
+    }
+    
+  peek(){
+    return this.top;
+  }
+
+  push(value){
+    this.stack.unshift(value); //we'll need to say the new value is the head and the old value is now next
+    this.top = value;
+  }
+
+  pop(){
+    let value = this.stack.shift();
+    this.top = this.stack[0]; //have to reset top for peek function to keep working
+    return value;
+  }
+  
+}
+
+module.exports = Stack;
+
+```
+Tests
+```javascript
+'use strict';
+
+const Stack = require('../stack.js');
+
+describe('stack', () => {
+  it('creates an instance', () => {
+    let stack = new Stack();
+    expect(stack instanceof Stack).toBeTruthy();
+  });
+  
+  describe('peek', () => {
+    it('returns null on an empty stack', () => {
+      let stack = new Stack();
+      expect(stack.peek).toBeNull();
+    });
+
+    it('returns the last item added to the stack', () => {
+      let stack = new Stack();
+      stack.push(1);
+      expect(stack.peek()).toEqual(1);
+      stack.push(2);
+      expect(stack.peek()).toEqual(2);
+    });
+    
+    it('returns the last item added to the stack', () => {
+      let stack = new Stack();
+      stack.push(1);
+      expect(stack.peek()).toEqual(1);
+      expect(stack.peek()).toEqual(1);
+    });
+  });
+
+  describe('pop', () => {
+    it('returns and removes the top item from the stack', () => {
+      let stack = new Stack();
+      stack.push(1);
+      stack.push(2);
+      stack.push(3);
+      expect(stack.pop).toEqual(3);
+      expect(stack.pop).toEqual(2);
+      expect(stack.pop).toEqual(1);
+    });
+
+    it('following a pop(), points to the new head of the stack', () => {
+      let stack = new Stack();
+      stack.push(1);
+      stack.push(2);
+      stack.push(3);
+      stack.pop();
+      expect(stack.peek()).toEqual(2);
+    });
+  });
+
+});
+
+```
