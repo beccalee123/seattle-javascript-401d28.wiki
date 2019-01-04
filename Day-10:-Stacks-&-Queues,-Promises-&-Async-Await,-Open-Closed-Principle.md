@@ -76,3 +76,4 @@ fetchPeopleWithAsync()
   .then(names => console.log('Async', names);
 ```
 - We can use the code editor debugger to inspect what we're receiving by adding a breakpoint
+- We can do our warmups AFTER lab. Don't need to squeeze them in before. They're practice.
