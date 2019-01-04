@@ -196,3 +196,35 @@ describe('stack', () => {
 });
 
 ```
+Queues - 
+```
+class Queue {
+  this.q = new Array();
+  this.front = null;
+
+  peek() {
+    return this.front;
+  }
+
+  enqueue(value){
+    //put in the rear of the queue
+  }
+
+  dequeue(){
+    //remove the first one
+    //set front to the next one
+  }
+}
+```
+## Lab: Q Server
+- We'll have website, db, cache, logger (we're not building these, they're just clients to our server)
+- We'll have a server
+  - That will have a number of namespaces. We can call them whatever
+  - Use a config file (ENV) to say what we're using
+  - Inside the Q we'll have events 
+    - The clients will connect to namespaces and subscribe to rooms
+    - If subscribed to a room, should feel like an event to the client but be a room to us
+      - as publish event, will have a payload of event, q, and payload
+- Essentially we're building a communications system
+- The q server will be the crux of this lab
+(**WATCH THE VIDEO FOR THIS. NOTES AREN'T CLEAR**)
