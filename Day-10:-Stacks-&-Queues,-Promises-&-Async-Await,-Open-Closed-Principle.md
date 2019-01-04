@@ -181,6 +181,18 @@ describe('stack', () => {
     });
   });
 
+  describe('push', () => {
+    it('adds a value to the top of the stack', () => {
+      let stack = new Stack();
+      stack.push(1);
+      expect(stack.peek()).toEqual(1);
+      stack.push(2);
+      expect(stack.peek()).toEqual(2);
+      stack.push(3);
+      expect(stack.peek()).toEqual(3);
+    });
+  });
+
 });
 
 ```
