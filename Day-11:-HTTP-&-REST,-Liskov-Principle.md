@@ -13,3 +13,171 @@
   - New subclasses extend without replacing the functionality of the superclass
   - Any superclass item should be able to be replaced with its subclass items without errors. Does everything in the superclass apply to its subclass
 
+## Code Review:
+- Publishers:
+  - Event
+  - Tells the queue something happened but it doesn't know who needs to know it
+  - Includes the source of the event, the event itself, and some data
+  - Makes a packet:
+  ```
+  {
+    Q: 'Database';
+    E: 'Added';
+    PL: {id: 773};
+  }
+  ```
+- Queue:
+  - Takes the event, and shouts it out to whoever is connected to me
+  - Queue will take apart the message and break it apart, figure out what info is meaningful to the client
+  ```
+  {
+    Q: A namespace
+    E: A room
+    PL: PL
+  }
+  ```
+  - Send to namespace to client in the event room for that payload
+
+- Clients:
+  - The clients hear the queue shouting the event (if they're subscribed to it)
+  - If it cares about the event, it'll read the payload and do some work. If not, it just flies by.
+  - Connect to a namespace, join an event/room (or multiple events/rooms! In this case you'd have a socket in each, so you'd have 2 different connections)
+
+Client 2: This one is logger
+```javascript
+'use strict';
+
+const Connection = require('Subscriber lib file path');
+const databaseQueue = new Connection('database');
+
+databaseQueue.subscribe('delete', (payload) => {
+  console.log('DELETE', payload);
+});
+
+databaseQueue.subscribe('create', (payload) => {
+  console.log('CREATE', payload);
+});
+
+```
+Client 1: This one is network. When server says attack, this will hear it.
+```javascript
+'use strict';
+
+const Connection = require('subscriber lib file path');
+const networkQueue = new Connection('network');
+
+networkQueue.subscribe('attack', (payload) => {
+  console.log('Shields Up!', payload);
+});
+```
+Subscriber Lib:
+```javascript
+'use strict';
+
+const io = require('socket.io-client');
+
+const SERVER = process.ENV.Q_SERVER || http://localhost:3000;
+
+class ClientConnector {
+  constructor(q){ // q is a socket.io namespace
+    this.q = q;
+  }
+  
+  subscribe(event, callback){
+    const socket = io.connect(`${SERVER}/${this.q}`);
+    socket.emit('subscribe', event, (err, callback) => {
+      if(err) {console.error(err);}
+      else { console.log(status);}
+    });
+    socket.on('trigger', callback);
+  }
+}
+
+module.exports = ClientConnector;
+
+```
+Server
+```javascript
+'use strict';
+
+const Q = require('Server lib filepath');
+
+Q.start();
+
+const db = new Q('database');
+
+db.monitorEvent('create');
+db.monitorEvent('update');
+db.monitorEvent('delete');
+
+const network = new Q('network');
+network.monitorEvent('attack')
+network.monitorEvent('delete');
+```
+Server Lib:
+```javascript
+'use strict';
+
+const Server = require('socket.io');
+
+class Queue {
+  constructor(q) {
+    this.name = q;
+    this.events = new Set();
+    this.q = Queue.io.of(`/${q}`);
+    this.q.on('connection', socket => {
+      socket.on('subscribe', (event, callback) => {
+        if(this.events.has(event)){
+          socket.join(event);
+          callback && callback(undefined, `Subscribed to ${event} in ${this.name}`);
+        }
+      });
+    });
+  }
+
+  static start() { //static is a method on the class, but not something the instances can see
+    const PORT = process.ENV.Q_PORT || 3000;
+    Queue.io = new Server(PORT);
+    Queue.io.on('connection', socket => {
+      socket.on('publish', message => {
+        let {queue, event, payload} = message;
+        Queue.io.of(queue).to(event).emit('trigger', payload);
+      });
+    });
+    console.log('Q is up on', PORT);
+  }
+
+  monitorEvent(event){
+    this.events.add(event);
+  }
+}
+
+module.exports = Queue;
+
+```
+Publisher File
+```javascript
+provided
+```
+
+Publisher Lib:
+```javascript
+'use strict';
+
+const io = require('socket.io-client');
+const SERVER = process.env.Q_SERVER || 'http://localhost:3000';
+
+class Publisher {
+  constructor() {
+    this.q = io.connect(`${SERVER}`);
+  }
+
+  publish(queue, event, payload){
+    let message = {queue, event, payload};// this sets up keys for KVPs
+    this.q.emit('publish', message);
+  }
+}
+
+module.exports = Publisher;
+
+```
