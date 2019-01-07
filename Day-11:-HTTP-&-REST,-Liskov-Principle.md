@@ -241,3 +241,63 @@ db.json file
   - POST always adds a new thing
 - To put... enter `echo '{"title":"WEATHER IN SEATTLE", "author":"Brook", "article":"It sucks but nobody complains"}' | http PUT :3000/posts/3` 
   - PUT always updates a specific record
+
+## LAB
+- Swagger lets us document APIs: https://swagger.io/.
+  - It is basically THE way to write API documentation
+- Use swagger editor since it lets you export JSON
+- See end of class video for John's walkthrough of the swagger demo
+- As you add more routes to your server, you'll update documentation.
+- Be sure to write your docs in JSON (yaml is a jerk about spacing)
+
+## Express Server Demo
+(this will be a stretch goal)
+`npm install express ejs superagent`
+```
+'use strict';
+
+const superagent = require('superagent');
+const express = require('express');
+const app = express();
+
+const API = 'http://localhost:3000';
+
+app.set('view engine', 'ejs');
+
+app.get('/', homePage);
+
+function homePage(req, res){
+  //get posts from the json-server
+  superagent.get(`${API}/posts`)
+  .then(data => {
+    res.render('page', {page:'list', title:'Posts', items:data.body});
+  }
+}
+
+app.listen(8080, () => console.log('hello from 8080'));
+```
+Make: views folder > pages folder > page.ejs > list.ejs
+
+page.ejs
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <
+</html>
+```
+list.ejs
+```
+<h2><%= title %></h2>
+<section class="deck">
+  <% items.forEach((item) => {%>
+    <header>
+      <h2><%= item.title %></h2>
+      <span><%= item.author %></span>
+
+//... didn't finish this. John's quick!
+```
+
+
+
