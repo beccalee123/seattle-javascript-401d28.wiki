@@ -181,3 +181,63 @@ class Publisher {
 module.exports = Publisher;
 
 ```
+## ReST
+- Representational State Transfer
+- Resource 'has' state
+- Hard to transfer data with HTTP because it's stateless
+- HTTP:
+  - Browsers can only do these two
+    - GET 
+    - POST- Posting from the browser doesn't necessarily mean you're creating a resource
+  - The protocol supports others, though
+    - PUT- replace
+    - PATCH - update 
+    - DELETE/DESTROY (HTTP uses delete, but on servers we implement as destroy) 
+- REST > Server to Server:
+  - GET > READ
+  - POST > CREATE
+  - PUT/PATCH  > UPDATE 
+  - DELETE/DESTROY > DELETE
+- APIs are a way for REST to work
+- It's essentially a server that a developer has put up in front of a DB
+- You should NEVER be able to change that server as an outside user
+- We will be working on the middleware layer
+- There is a format for this!
+  - SWAPI is a great example
+  - Get back some sort of status code, server tells you what it can do (like GET, HEAD, etc), then gives you count, next, previous, etc, (just check out the example)
+## API Demo
+- We'll use JSON server. It basically lets you create an API out of thin air
+db.json file
+```
+{
+  "posts: [
+    {
+      "_id": 1,
+      "title": "REACT Rocks!",
+      "author": "John",
+      "article": "React is really cool, trust me"
+    },
+    {
+      "_id": 2,
+      "title": "JS is hard sometimes",
+      "author": "John",
+      "article": "No it's not"
+    },
+
+
+  ]
+}
+```
+- run `json-server --watch db.json`
+- then can go to the specific local host and check out what's happening
+- In another tab/window in terminal, `http http://localhost:3000/posts`
+  - This goes to server, brings back headers and all the data
+- To delete... `http DELETE :3000/posts/1`
+  - This prints out an empty object since the thing you're requesting no longer exists
+  - It's also been deleted from the file!
+- If we just entered `echo '{"title":"weather in seattle", "author":"Brook", "article":"It sucks but nobody complains"}'` it would print it out in terminal
+   - Might be a good idea to test your json in a json formatter
+- To post... enter `echo '{"title":"weather in seattle", "author":"Brook", "article":"It sucks but nobody complains"}' | http POST :3000/posts` 
+  - POST always adds a new thing
+- To put... enter `echo '{"title":"WEATHER IN SEATTLE", "author":"Brook", "article":"It sucks but nobody complains"}' | http PUT :3000/posts/3` 
+  - PUT always updates a specific record
