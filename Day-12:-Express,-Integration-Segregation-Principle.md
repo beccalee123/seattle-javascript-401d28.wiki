@@ -62,4 +62,22 @@ server.listen(3000, () => console.log('Our server is up'));
   - Middleware uses a gateway so you can't go any further. If the middleware encounters an error, it'll stop the whole process. If no errors, and the nexts would chain
   - A good use of middleware is to use it as a logger to log every request that happens
   - Middleware is often used for errors
-  - 
+  - We should start using req, res, and next in every route.
+  - app.use essentially means "run this first before everything else"
+  - the order that you list your app.use's specifies the order things should run
+
+## Lab:
+- Will need to get put and delete working
+- May want to use UUID to assign an id to each item in the db
+- Figure out a better way to handle db (an array is... not great).
+- Modularize the code!
+  - Probably wise to move the middleware out to another file
+  - May error codes like 404, too?
+- Write tests on our functions > see if the db runs correctly, etc.
+
+## Testing servers
+- Install the supertest package
+
+## Design
+- Can the content of a p tag and replace with a form (with all the correct sematic markup)
+- 
