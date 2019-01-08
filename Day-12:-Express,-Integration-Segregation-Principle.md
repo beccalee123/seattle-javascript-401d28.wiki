@@ -45,3 +45,21 @@ server.listen(3000, () => console.log('Our server is up'));
 ### Class repo update
 - There now an apps folder in the class repo that has the q server source code. 
 - It will soon have our demo from today in it, too
+
+## Express Flow
+- Behind the scenes, express is basically an event handler system
+- The Request object:
+  - Body: usually the object posted to you.
+  - Header: an object that contains the inbound instructions
+  - Params: an object that contains something like `/foo/:id` (the id is the parameter)
+  - Method: String
+  - Query: object like `/foo?ID=1&name=J` (the actual query string)
+
+**TODO: ADD LINK TO DEMO VIDEO**
+- Middleware:
+  - Every express route can take next and will run the next series in the thing
+  - Express gives you req, res, and next
+  - Middleware uses a gateway so you can't go any further. If the middleware encounters an error, it'll stop the whole process. If no errors, and the nexts would chain
+  - A good use of middleware is to use it as a logger to log every request that happens
+  - Middleware is often used for errors
+  - 
