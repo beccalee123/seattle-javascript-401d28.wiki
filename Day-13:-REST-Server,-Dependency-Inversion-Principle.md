@@ -20,3 +20,15 @@
 
 ### Middleware:
   - Basically takes us through the train of events we need to get the info from client to server to browser. (sometimes it goes directly there)
+
+### Routing:
+- A router is specialized middleware that's set up to convert routes to modules
+- npm i cors and morgan
+- We'll want to look at stats about our website
+- Morgan uses the Apache common log format. Every website uses this format to get website stats
+- Morgan gives you the full common log format
+- We'll use the dev version, which will have concise outputs relevant for devs
+- Morgan gives us a better console log that helps us have solid, well-tested middleware
+- CORS should be the first thing to bring in, then morgan, then express. Need cors for heroku to work
+- Can break routes into functions rather than always running them as inline handlers
+- 
