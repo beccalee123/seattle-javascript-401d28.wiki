@@ -38,4 +38,64 @@
 - Schema object describes how you want data to look. In it, you'll describe what you want the object to look like. You could include type checking here, too.
 - We'll write functions in this model that match RESTful verbs
 - `(for let key in schema)` would work to traverse an object. You would use `of` instead to traverse an array
-- 
+
+## MongoDB
+- Mongo is a noSQL db
+- Mongo runs JS-like syntax in its console
+- Really good for document storers
+- It's not a record storer
+- As a result, Mongo is bad at joins. Everything belongs together!
+- You essentially model out the fields you want. You can then merge multiple documents
+- Great ease of use for humans
+- data will be stored somewhere like `mongod --dbpath=/path/to/some/folder`
+- to start mongo, just enter `mongo`
+- To get list of dbs, enter `show dbs`
+- To use a specific db, enter `use dbname`
+- To see what's in that db, enter `show collections`
+- To look at a data collection, enter, for example, `db.players.find();`
+- To look at it in a nicer format, just tack on `.pretty()` after `.find()`
+- To find something... `db.players.find({name:"Ben"})`
+
+## Mongo Demo
+- This needs to take in the same info as the teams db John demo'd
+- `npm i mongo mongoose`
+- Mongoose is the lib we use to talk to mongo dbs
+- Enum or enumerator tells you valid values
+- Mongoose is sort of the wild west of DBs without mongoose! Mongoose asserts rules.
+```javascript
+'use strict';
+
+class Players {
+  constructor() {
+  }
+
+  get(id){
+  }
+
+  post(entry){
+  }
+
+  put(id, entry){
+  }
+
+  delete(id){
+  }
+}
+
+module.exports = Players;
+```
+players.schema.js
+```javascript
+'use strict';
+
+const mongoose = require('mongoose');
+
+const players = mongoose.Schema({
+  name: {type:String, required:true},
+  position: {type:String, required:true, uppercase:true, enum:['P', 'C', '1B', '2B', 'SS']},
+  throws: {type:String, required:true, uppercase:true, enum:['R', 'L']},
+  bats: {type:String, required:true, uppercase:true, enum:['R', 'L']},
+  team: {type:String, required:true},
+});
+
+```
