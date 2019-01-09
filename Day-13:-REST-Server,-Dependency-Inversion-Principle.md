@@ -117,3 +117,8 @@ mongoose.connect(MONGO);
 
 server.start(3000);
 ```
+## Lab
+- Do this as TDD. Write tests on models before you start building the server
+- buld models with tests!
+- When you add them to server, the server is already wired to use them
+- 
