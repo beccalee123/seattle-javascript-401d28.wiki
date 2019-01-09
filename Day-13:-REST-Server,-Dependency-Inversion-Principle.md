@@ -71,14 +71,17 @@ class Players {
   constructor() {
   }
 
+//these all return promises, so need to handle on the server file. See video.
   get(id){
     //.find({_id:ahufehuife}) find one
     //.find({}) find all
     let queryObjext = id ? {_id:id} : {};
-    playersModel.find(queryObject); //will give one or all
+    return playersModel.find(queryObject); //will give one or all
   }
 
-  post(entry){
+  post(record){
+    let newRecord = new playersModel(record);
+    return newRecord.save();
   }
 
   put(id, entry){
@@ -104,6 +107,6 @@ const players = mongoose.Schema({
   team: {type:String, required:true},
 });
 
-module.exports = mongoose.model(players???)
+module.exports = mongoose.model(players???);
 
 ```
