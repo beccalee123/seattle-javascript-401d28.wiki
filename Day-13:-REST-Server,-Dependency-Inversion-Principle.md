@@ -31,4 +31,11 @@
 - Morgan gives us a better console log that helps us have solid, well-tested middleware
 - CORS should be the first thing to bring in, then morgan, then express. Need cors for heroku to work
 - Can break routes into functions rather than always running them as inline handlers
+
+### Data Models
+- The model will apply business rules to the data (a certain id format, etc.)
+- Use uuid to create unique id numbers
+- Schema object describes how you want data to look. In it, you'll describe what you want the object to look like. You could include type checking here, too.
+- We'll write functions in this model that match RESTful verbs
+- `(for let key in schema)` would work to traverse an object. You would use `of` instead to traverse an array
 - 
