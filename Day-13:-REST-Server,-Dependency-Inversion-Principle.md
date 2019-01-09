@@ -17,4 +17,6 @@
 - app.use runs on every request
 - The ERROR can't send headers after they are sent error often happens as a result of a next or a catch
 - .end terminates the request
-- 
+
+### Middleware:
+  - Basically takes us through the train of events we need to get the info from client to server to browser. (sometimes it goes directly there)
