@@ -65,11 +65,17 @@
 ```javascript
 'use strict';
 
+const playersModel = require('filepath to players schema');
+
 class Players {
   constructor() {
   }
 
   get(id){
+    //.find({_id:ahufehuife}) find one
+    //.find({}) find all
+    let queryObjext = id ? {_id:id} : {};
+    playersModel.find(queryObject); //will give one or all
   }
 
   post(entry){
@@ -97,5 +103,7 @@ const players = mongoose.Schema({
   bats: {type:String, required:true, uppercase:true, enum:['R', 'L']},
   team: {type:String, required:true},
 });
+
+module.exports = mongoose.model(players???)
 
 ```
