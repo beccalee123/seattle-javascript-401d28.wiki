@@ -110,3 +110,10 @@ const players = mongoose.Schema({
 module.exports = mongoose.model(players???);
 
 ```
+- Make an ENV file and set to... 
+```
+const MONGO = 'mongodb://localhost:27017/baseball';
+mongoose.connect(MONGO);
+
+server.start(3000);
+```
