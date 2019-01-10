@@ -36,3 +36,16 @@ module.exports = mongoose.model('teams', teams);
   - Mongoose calls them middleware
 
 ## DRYing our code
+- Watch the video, tbh.
+- When you throw an error in Express, your error will pick up the message and return it
+
+## Heroku deploy with Mongo
+- add `"start node index.js" to your scripts in package.json
+- `heroku create`
+- Go to dashboard and hit resources
+- Enter mongo, and chose mLab
+- Use sandbox free version and hit provision
+- Under settings and config variables, you'll have mongo stuff auto added
+- `git push heroku master`
+- launch! Go to you path in the URL to see if things are working > `...herokuapp.com/api/v1/teams`, for example
+- 
