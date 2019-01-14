@@ -57,3 +57,86 @@ Password Storage:
   - It might look different when you enter it again, but it'll match somehow kind of magically
 - Send back a token > it'll be a JWT
 
+## Demo
+`npm i bcrypt cors dotenv express jest jsonwebtoken mongoose mongo mongodb-memory-server supertest jest morgan`
+env file:
+```
+MONGODB_URI=mongodb://localhost:27017/store
+PORT=3000
+SECRET=changethisplease
+```
+index
+```js
+'use strict';
+require('dotenv').config();
+
+const mongoose = require('mongoose');
+const option = {
+  useNewUrlParser: true,
+  useCreateIndex: true,
+};
+
+mongoose.connect(process.env.MONGODR_URI, options);
+require('./src/app.js').start(process.env.PORT);
+```
+- we set it up this way so supergoose can work for testing. Otherwise we'd have to write this each time we wanted to test the server
+
+src/app.js
+```
+'use strict';
+
+const express = require('express');
+const cors = require('cors');
+const morgan = require('morgan');
+
+const errorHandler = require('./middleware/400.js');
+const notFoundHanlder = require('./middleware/404.js');
+const authRouter = require('./auth/router.js');
+
+// Create server
+const app = express();
+
+// App level middleware
+app.use(cors()); // we run this first as our first level of security
+app.use(morgan('dev'));
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+
+//Routes
+//app.use(authRouter);
+
+// catchalls
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+module.exports = {
+  server: app,
+  start: (port) { =>
+    app.listen(port, () => console.log('app up on', port));
+  }
+}
+
+```
+src/middleware/500
+```js
+'use strict';
+
+module.exports = (err, req, res, next) => {
+  console.log('__SERVER_ERROR__', err);
+  let error = { error: err.message | err };
+  res.status(500).json(error);
+};
+```
+src/middleware/404
+```js
+'use strict';
+
+module.exports = (req, res, next) => {
+  let error = { error: 'Resource not found' | err };
+  res.status(404).json(error);
+};
+```
+src/auth/router.js
+```js
+
+```
