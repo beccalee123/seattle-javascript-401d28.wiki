@@ -12,4 +12,6 @@
 
 ## Code Review
 - See video!
+- Don't need models because it's an application, not an API
 
+## 
