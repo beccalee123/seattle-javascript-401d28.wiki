@@ -13,5 +13,47 @@
 ## Code Review
 - See video!
 - Don't need models because it's an application, not an API
+- Solution code will be posted
 
-## 
+## Today's Lab
+- We'll get starter code, but it'll have bugs in it
+- We need to go through and figure out why it's not working
+- Once it works, we need to draw pictures and include in the UML
+  - UML is a lot like jsDocs, but drawn on the whiteboard
+  - It shows how the functions connect between files
+- Today we'll need a UML AND a data flow diagram
+
+## Authentication & Authorization
+Authentication:
+- Who you are
+- We'll be focusing here initially
+Authorization:
+- What you can do
+
+Auth-server:
+- Create an account/user
+  - Will need to collect info from the user
+    - Will use a post `app.post('/signup')`
+    - Get good info
+      - Require username 
+      - Require password < we won't do any password checking today
+      - Will have an optional email entry
+  - Sign-in
+    - Username & password will be sent in the header
+    - Get username & password
+    - Validate
+      - Bcrypt it in a compare. It'll be a true false which will either return a token or an error
+    - Return token
+    - Sign in is a post method because of the return of the token. It's creating a session
+    - Tokens aren't secure, so they shouldn't contain secure info
+Password Storage:
+- We will use hashing to store passwords, specifically bcrypt and some salt
+- Never store them in plain text
+- Bcrypt is the current standard.
+- The salt is passed to Bcrypt, which uses its algorithm to create a secured password
+- Bcrypt will do secret + hash + secret
+- The encryption is one-way. That's a firm requirement
+- The encryption is also repeatable, so when a user logs in it'll check against bcrypt
+  - It might look different when you enter it again, but it'll match somehow kind of magically
+- Send back a token > it'll be a JWT
+
