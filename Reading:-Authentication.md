@@ -1,4 +1,4 @@
-## Storing Password:
+## Storing Passwords:
 Bad solutions:
 - plain text
 - sha1 (one way hash)
