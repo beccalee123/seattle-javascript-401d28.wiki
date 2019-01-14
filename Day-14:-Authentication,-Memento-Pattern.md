@@ -82,7 +82,7 @@ require('./src/app.js').start(process.env.PORT);
 - we set it up this way so supergoose can work for testing. Otherwise we'd have to write this each time we wanted to test the server
 
 src/app.js
-```
+```js
 'use strict';
 
 const express = require('express');
@@ -115,7 +115,6 @@ module.exports = {
     app.listen(port, () => console.log('app up on', port));
   }
 }
-
 ```
 src/middleware/500
 ```js
@@ -138,5 +137,125 @@ module.exports = (req, res, next) => {
 ```
 src/auth/router.js
 ```js
+'use strict';
 
+const express = require('express');
+const User = require('./user-model.js');
+const auth = require('./middleware.js');
+
+const authRouter = express.Router();
+
+authRouter.post('/signup', (req, res, next) => {
+  let user = new User(req.body);
+  user.save()
+    .then(account => {
+      let token = account.generateToken();
+      res.status(200).send(token);
+    })
+    .catch(next);
+});
+
+authRouter.post('/signin', auth, (req, res, next) => {
+  res.status(200).send(req.token);
+});
+
+module.exports = authRouter;
 ```
+/src/auth/user-model.js
+```js
+'use strict';
+
+const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+
+const users = new mongoose.Schema({
+  username: {type:String, required:true, unique:true},
+  password: {type:String, required:true},
+  email: {type:String},
+  role: {type:String, required:true, default:'user', enum: ['admin', 'editor', 'user']},
+});
+
+users.pre('save', function(next) {
+  bcrypt.hash(this.password, 10) // this 10 is how many times the secret is added on and hashed
+    .then(hashedPassword => {
+      this.password = hashedPassword;
+      next();
+    }
+    .catch(console.error);
+});
+
+users.statics.authenticateBasic = function(auth) {
+  let query = {username:auth.username};
+  return this.findOne(query)
+    .then(user => user && user.comparePassword(auth.password))
+    .catch(console.error)
+};
+
+users.methods.comparePassword = function(password) {
+  return bcrypt.compare(password, this.password)
+    .then(valid => valid ? this : null);
+};
+
+users.methods.generateToken = function() {
+  let toke = {
+    id: this._id,
+    role: this.role,
+  };
+  return jwt.sign(token, process.env.SECRET || 'foo');
+};
+
+module.exports = mongoose.model('users', users);
+```
+src/auth/middleware.js
+```js
+'use strict';
+
+const User = require('./user-model');
+
+module.exports = (req, res, next) => {
+  try {
+    let [authType, authString] = req.headers.authorization.split(/|s+\);
+      switch(authType.toLowerCase()) {
+        case 'basic':
+          return _authBasic(authString);
+        default:
+          return _authError();
+      }
+  }
+  catch(e){
+    console.log(e);
+  }
+
+  function _authBasic(str){
+    let base64Buffer = Buffer.from(str, 'base64'); //buffer
+    let bufferString = base64Buffer.toString(); //string
+    let [username, password] = bufferString.split(':'); // john='john'; mysecret='mysecret';
+    let auth = {username, password}; // {username: 'john', password:'mysecret'}
+
+    return User.authenticateBasic(auth){
+      .then(user => _authenticate(user));
+    }
+  }
+
+  function _authenticate(user) {
+    if(user) {
+      req.user = user;
+      req.token = user.generateToken();
+      next();
+    }
+    else {
+      _authError();
+    }
+  }
+
+  function _authError(){
+    next('Invalid user ID/password');
+  }
+
+  console.log(req.headers.authorization);
+};
+```
+- can test by making a fake user `echo '{json}' post :3000/signup`
+- can test sign in with fake user `http post :3000/signin -a jon:johnny`
+  - Should get back a token or invalid
