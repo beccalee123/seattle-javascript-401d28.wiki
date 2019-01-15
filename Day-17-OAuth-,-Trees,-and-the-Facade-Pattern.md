@@ -30,6 +30,22 @@ while(queue.length){
 - The application you say yes to is now essentially you, in terms of the permissions it has
 - Again: authentication is who, authorization is what.
   - OAuth is BOTH
-Process:
-- user/client > server > link > google > popup > yes > google > google sends code > server > server sends code > google token server > google token server sends token > server > server sends token and query > google+ service > token allows server to access services like it's you (token must be sent with every request) > google+ server sends back info > server processes info > server sends processed info > client/user
+Process (this is specific to google, but others will have some differences):
+- user/client **>** server **>** link **>** google **>** popup **>** yes **>** google **>** google sends code **>** server **>** server sends code **>** google token server **>** google token server sends token **>** server **>** server sends token and query **>** google+ service **>** token allows server to access services like it's you (token must be sent with every request) **>** google+ server sends back info **>** server processes info **>** server sends processed info **>** client/user
 - This will be made up of a bunch of superagent calls
+### Today:
+- We have an auth server that does basic auth (username and password gives you a token)
+- The next level to that is OAuth (remote gives you a token)
+- Tomorrow we'll do Bearer Auth (token)
+- www server
+  - John will demo one specific to google
+  - We will write one for another service, like github
+  - Creates a link to a popup or login form
+    - This part is NOT standardized
+- Auth server router will have a GET route called OAuth
+  - When the person says yes, google will call this route and give us a code
+  - We will then call a function that handles all the handshakes
+  - We will end with an object 
+  - The object will go to our model and add the user
+  - We will send back the token
+  - Tomorrow we'll use the token to log in using Bearer
