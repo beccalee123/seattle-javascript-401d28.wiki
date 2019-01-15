@@ -49,3 +49,17 @@ Process (this is specific to google, but others will have some differences):
   - The object will go to our model and add the user
   - We will send back the token
   - Tomorrow we'll use the token to log in using Bearer
+
+## Demo
+- Google+ api lets us access account. We don't need to use it as a service
+- Once client id & secret are created, they should be added to the env file
+- We'll need to follow whatever process our assigned provided has
+- findOne in mongo always returns null or something, so we need to manually throw an error if it returns null
+
+## Lab:
+- Deploy to heroku if we can
+- Will turn in one repo, one readme, one report. Can all work together.
+- 4 hours for API, then write report
+- We will present tomorrow
+
+Work with Jon for code challenge, work with Caity and Lena for Wordpress API
