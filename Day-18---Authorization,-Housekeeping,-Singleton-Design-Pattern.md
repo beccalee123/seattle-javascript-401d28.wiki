@@ -17,3 +17,5 @@
 - jQuery accesses all the jQuery methods
 - Some people consider the singleton pattern an anit-pattern. They can violate the single responsibility principle. OOP frowns on global variables
 - Think about it before you do it!
+- When you require a file in twice, node only requires it once. 
+
