@@ -59,3 +59,4 @@ levelOrder(){
   return results;
 }
 ```
+Better to retun an array than console.log things than to console.log()
