@@ -19,3 +19,11 @@
 - Think about it before you do it!
 - When you require a file in twice, node only requires it once. 
 
+## JWT
+- Made up of header, payload, and signature. These are separated by dots.
+- Typically, we only care about the payload (this would be the token object we create)
+- The signature is like the secret we pass along
+- The payload is Base64 encoded. It's not especially secure. It's just a way to transfer data safely
+- To run the server to see if auth is working: `http post :3000/signing - a name:password`
+- Once we use jwt.verify we'll either get back an object OR a catastrophic error
+- 
