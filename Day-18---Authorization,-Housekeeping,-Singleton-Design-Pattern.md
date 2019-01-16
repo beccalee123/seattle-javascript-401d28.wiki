@@ -24,6 +24,38 @@
 - Typically, we only care about the payload (this would be the token object we create)
 - The signature is like the secret we pass along
 - The payload is Base64 encoded. It's not especially secure. It's just a way to transfer data safely
+
+## Demo Stuff
 - To run the server to see if auth is working: `http post :3000/signing - a name:password`
 - Once we use jwt.verify we'll either get back an object OR a catastrophic error
-- 
+- Make sure errors aren't _too_ specific. That can open you up to be vulnerable to security issues/hackers
+- To use token from command line... `http get :3000/testing "Authorization:Bearer yourtoken`
+
+## How could we make the tokens more secure
+- set an expiration on the token
+- could set a rotating secret, or "token seed"
+- One time use
+  - Would need to invalidate after use
+- Could set a cookie
+- Token has IP or other stuff
+- Session collection
+- Key-based system that bypasses all of the above
+  - If we go the key route, the key and the token should look exactly the same. We'll likely need to use session id
+
+## Binary Tree demo
+```
+levelOrder(){
+  let results = [];
+  let nodeQueue = [];
+
+  nodeQueue.push(this.root);
+
+  while(nodeQueue.length){
+    let current = nodeQueue.shift();
+    results.push(current.value);
+    if(current.left) nodeQueue.push(current.left);
+    if(current.right) nodeQueue.push(current.right);
+  }
+  return results;
+}
+```
