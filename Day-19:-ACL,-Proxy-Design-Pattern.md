@@ -9,3 +9,18 @@
 - Provide an interface to increase performance of resource hungry objects
 - Enhance privacy and allow anonymity of client or server
 - Tech examples: incognito, VPN, firewalls
+
+## ACL or RBAC
+- We can make an account, log in with basic, do stuff via token, therefore, you can protect your routes, data, and system
+- This isn't enough!
+- Anyone with a login can perform dangerous activities. We don't want that. 
+- Middleware lets you continue or stops you
+- You need ACL in order to do RBAC
+- RBAC is middleware like `auth('delete')`
+- ACL could have controls like: public > can read, editor > can create, read, update, admin > can do everything
+- Based on your role, you'll be given a certain number of capabilities
+- Can build ACLs based on hierarchy. Could be something like `Admin:[...editor, delete]`
+- Could create a roles modes with roles and capabilities, then virtually connect roles table with users table
+
+## Lab
+- As a stretch goal for our lab, we should clean up some of our code
