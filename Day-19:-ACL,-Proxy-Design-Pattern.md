@@ -36,3 +36,8 @@ const mw = (words) => (req, res, next) => {
 ## Lab
 - As a stretch goal for our lab, we should clean up some of our code
 - Will need to add some sort of create role route in order to populate the roles table
+- Don't need to worry about the schema route listed in the lab
+- We also don't need to worry about patch
+- Check apps/api-server/docs folder in the class repo and update docs with the config file and package.json file. You no longer would run the ** command, but would run `npm run docs`
+- Will need 2 repos and 2 herokus
+- This API server will be the one we want to keep
