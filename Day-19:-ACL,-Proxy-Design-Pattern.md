@@ -22,5 +22,17 @@
 - Can build ACLs based on hierarchy. Could be something like `Admin:[...editor, delete]`
 - Could create a roles modes with roles and capabilities, then virtually connect roles table with users table
 
+## Demo
+- Currying is a function that takes a parameter that returns a function (or a function that returns a function. The returned function is a curried function).
+- mw is a function that takes words, that returns a function that uses those words (see example)
+```
+const mw = (words) => (req, res, next) => {
+  req.words = words;
+  next();
+};
+```
+- Reminder: the model is used for business logic
+
 ## Lab
 - As a stretch goal for our lab, we should clean up some of our code
+- Will need to add some sort of create role route in order to populate the roles table
