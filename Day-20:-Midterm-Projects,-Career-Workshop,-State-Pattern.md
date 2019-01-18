@@ -3,3 +3,9 @@
 - Objects return a state pattern class that seem to change the state pattern
 - Limits state-specific logic to objects representing that particular state
 - Examples: login, retail ordering/shopping cart
+
+## Career Workshop:
+- We don't have to use the templates
+- We'll talk about negotiations and application tracking in second class and go over behavioral interview questions, do mock interviews
+- 3rd workshop is when we present our why and our story
+- 
