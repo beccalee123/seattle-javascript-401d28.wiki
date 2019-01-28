@@ -9,3 +9,7 @@
 - Makes testing and development easier
 - Breaks large systems into manageable units
 - The common language allows anyone to understand the tests
+
+## Housekeeping
+- John will do a whiteboarding challenge in class, but we won't do a formal code challenge this week
+
