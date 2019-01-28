@@ -13,3 +13,7 @@
 ## Housekeeping
 - John will do a whiteboarding challenge in class, but we won't do a formal code challenge this week
 
+## React notes
+- Can always push state and behavior down, but can't change it up
+- What's going to be what inside of what inside of what? (ie, what's imported into which file
+- Components are reusable little bits of code
