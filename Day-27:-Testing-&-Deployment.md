@@ -88,3 +88,6 @@ describe('<Thing/>', () => {
 - Snapshot tests will ALWAYS pass on the first attempt since it's creating a snapshot. But then you'll need to match every time to pass
 - You CANNOT test snapshots in code sandbox
 - All the testing above should pass on Travis
+
+## AWS Deployment Demo
+- 
