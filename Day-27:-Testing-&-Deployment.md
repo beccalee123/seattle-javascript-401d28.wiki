@@ -90,4 +90,25 @@ describe('<Thing/>', () => {
 - All the testing above should pass on Travis
 
 ## AWS Deployment Demo
+- do an `npm run build`. It'll create a new folder called `build`
+- The build takes all of React and all of CSS and creates that folder
+- After doing this, you could run live-server and see your code
+- The build files can be deployed to AWS to make an actual website
+- Today we'll look at s3. s3 is like a collection of buckets, and the buckets store file
+- Create bucket > provide info > Grant access (so the TAs can grade) > click into bucket > upload the build files (you may have to make subfolders and drop things from the local subfolders into those, rather than just dumping your whole build folder) > make all files public > buckets > properties > hosting > fill it out > check if it worked!
+- The cloud basically finds something from the hosting server, then stores it on a more local server. It essentially stores regional copies. There are basically millions of little servers all over the world, which is how people can get stuff so fast
+
+
+- The DevOps way looks... a little different 
+- We'll use cloudfront
+- Cloud formation will set up a script that does everything for us.
+- DevOps folks typically work in the space of getting code deployed. For example, they'll give you a webpack file you can't touch.
+- The AWS zip John sent us can be used as a template. The brackets indicate what we need to change
+- To get github OAuth token, go to settings > dev settings > and personal access tokens > then provide a description > give access to repo (that's it) > hit generate token > copy to the yml file
+- AWS.yml file should be added to gitignore so no one can grab your token
+- In AWS, go to services > CloudFormation > Create Stack > Upload a template > Upload the file we just made > Hit next > ...some other stuff, tbd
+
+## For today's lab...
+- Just do s3
+- We'll do the automated way once we finish learning the other method
 - 
