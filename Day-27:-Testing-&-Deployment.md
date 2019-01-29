@@ -6,3 +6,47 @@
 - In SASS &. means anything inside of the prior declaration. You can nest classes! It essentially signifies that an element has multiple classes on it
 - May be good to review the video to see John's smarter way of handling the counter
 - Ultimately, there's no right or wrong way to handle things like folder structure, but you'll likely follow your company's rules
+
+## Testing Demo
+- Enzyme simulates the browser
+- Travis can't do UI testing
+- We won't do UI testing, just unit testing
+- index.js always brings in the app and renders to the DOM
+- app.js pulls in the component the app wants to render
+- Can do `<> </>` instead of `<React.Fragment> </>` (which we use instead of `<div> </div>`
+- If you don't need a class in your app (like for something without state), can do something like...
+```js
+import React from "react";
+import Thing from "./thing.js";
+import "../styles/app.scss";
+
+export default propr => {
+  return(
+    <>
+      <Thing />
+    </>
+  );
+};
+```
+- Reminder: state is immutable
+- When testing, important to check that your wiring works
+- Enzyme is included in code sandbox
+- React-Scripts brings in a TON of stuff
+- In code sandbox, click add dependency and bring in enzyme and enzyme-adaptor-react-16
+- In src folder, create a new folder called `setupTests.js`
+  - This file is created in that folder and with that name SPECIFICALLY because it's the React convention
+  - When jest runs, it'll find this file and set up a bunch of local variables.
+- In that file...
+```js
+import Enzyme, {shallow, render, mount} from 'enzyme';
+import Adapter from 'enzyme-adapter-react-16';
+
+Enzyme.configure({adapter: new Adapter()});
+
+global.shallow = shallow;
+global.render = render;
+gloabl.mount = mount;
+global.rootDirectory = __dirname;
+```
+- The above code is required for EVERY react test you run. By putting everything in this specified folder, you don't need to add this in every test file
+
