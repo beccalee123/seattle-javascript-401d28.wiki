@@ -49,4 +49,42 @@ gloabl.mount = mount;
 global.rootDirectory = __dirname;
 ```
 - The above code is required for EVERY react test you run. By putting everything in this specified folder, you don't need to add this in every test file
+- Create a new folder called `__tests__` in the `src` folder. Then make subfolders that match the overall file structure. Helps keep things organized and easy to find.
+- Create a test file
+```js
+import React from 'react';
 
+import renderer from 'react-test-renderer';
+import Thing from '../../../components/thing';
+
+describe('<Thing/>', () => {
+  // This is a good first test since it helps you see that everything is wired correctly
+  it('is alive', () => {
+    expect(true).toBeTruthy();
+  });  
+
+  it('is extra alive', () => {
+    let component = shallow(<Thing/>); // shallow doesn't let you interact
+    expect(component.find('span').exists()).toBeTruthy();
+  });
+
+  it('is changes state on a click', () => {
+    let component = mount(<Thing/>); // mount lets you interact with it. It returns back a live component
+    let button = component.find('button');
+    button.simulate('click');
+    expect(component.state('stuff')).toBe(false);
+    expect(component.find('span').text()).toContain('false');
+  });
+
+  // Snapshotting - this renders it and creates a file to compare to
+  it('renders correctly', () => {
+    const tree = renderer.create(<Thing/>).toJSON();
+    expect(tree).toMatchSnapshot();
+  });
+});
+
+```
+- We'll have to download our sandbox to test on Travis
+- Snapshot tests will ALWAYS pass on the first attempt since it's creating a snapshot. But then you'll need to match every time to pass
+- You CANNOT test snapshots in code sandbox
+- All the testing above should pass on Travis
