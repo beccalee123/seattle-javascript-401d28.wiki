@@ -11,3 +11,8 @@
 - Scrum advantages: more transparency, increased team accountability, easy to accommodate changes
 - Scrum disadvantages: risk lengthy dev process, poorly defined tasks lead to inaccuracies
 
+## Practice:
+- Create a function that takes in a number of sets of parens and returns back an array of the possible parenthetical combinations. (ie, if given 1, return `()`. If given 3, return `((())), (())(), ()(()), ()()(), (()())`).
+- First, need to find the pattern (can go one around it, one left, one right). Iterating over the array you just examined to solve the next number. Becomes a recursive solution.
+
+
