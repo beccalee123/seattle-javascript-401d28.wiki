@@ -111,4 +111,3 @@ describe('<Thing/>', () => {
 ## For today's lab...
 - Just do s3
 - We'll do the automated way once we finish learning the other method
-- 
