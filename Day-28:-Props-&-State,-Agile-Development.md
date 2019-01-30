@@ -14,5 +14,22 @@
 ## Practice:
 - Create a function that takes in a number of sets of parens and returns back an array of the possible parenthetical combinations. (ie, if given 1, return `()`. If given 3, return `((())), (())(), ()(()), ()()(), (()())`).
 - First, need to find the pattern (can go one around it, one left, one right). Iterating over the array you just examined to solve the next number. Becomes a recursive solution.
+- You can also find practice questions here: https://github.com/codefellows/seattle-javascript-401d28/blob/master/reference/interview-tips/whiteboard-questions.md
+
+## Code Review
+- See video (10:42am) for John's tests
+- It's good practice to have 1-2 expects statements in your test to be robust, but more than that can be problematic
+- May make sense to have different test suites for different components
+
+## Deploying, cont'
+- Add the aws.yml file to gitignore
+- Add info to your .env file (see video, 11am)
+- `npm install -g @johnfellows/aws-tools`, then `aws-react-yaml` reads your env file and adds it to the file
+- Go to cloudformation > create stack > upload a template > name stack > confirm parameters are provided > hit next twice > acknowledge that it can do stuff > then it will create. Could take up to half an hour. > It will add buckets > cloudfront will get something added > then we can click a link and we'll have a live site
+- Reminder: it's good to set up a prepaid visa card or something along those lines since it can get expensive once you start getting traffic
+
+## Demo
+Started around 11:20 on video
+
 
 
