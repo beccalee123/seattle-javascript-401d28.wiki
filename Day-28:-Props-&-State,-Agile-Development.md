@@ -7,3 +7,7 @@
 - Working software over comprehensive documentation
 - Customer collaboration over contract negotiation
 - Responding to change over following a plan
+- Scrum is a subset of agile. It's an iterative software development method used to manage software and product development. Scrum master manages this project. Scrum uses sprint planning, daily standup, sprint demos, and sprint retros.
+- Scrum advantages: more transparency, increased team accountability, easy to accommodate changes
+- Scrum disadvantages: risk lengthy dev process, poorly defined tasks lead to inaccuracies
+
