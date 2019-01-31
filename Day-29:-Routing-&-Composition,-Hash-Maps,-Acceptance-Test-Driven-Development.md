@@ -23,6 +23,49 @@
 - The hashing should be enough to be unique
 - When two items have to go in the same bucket, it's called a collision
 - Inside of a bucket, if you have a collision, you'll create a linked list
-- The lookup is 0(1), assuming you won't have collisions
+- The lookup is O(1), assuming you won't have collisions
 - The accepted number of buckets in a hash table is 1024
-- 
+- Hash tables will always be O(1) if you have a lookup
+- Not great for storing big data. Good for transitional storage
+- We don't use hash tables *specifically* in JS, but we do use similar functionality in set and map
+- If you hear the word dictionary in an interview, people are probably referring to hash tables
+
+## Hash Table Demo
+```js
+const util = require('util');
+
+class Hashmap {
+  constructor(size){
+    this.size = size;
+    this.map = new Array(size);
+  }
+  // Turn the key (can be anything) into a number
+  // That number will be 0 - this.size
+  hash(key){ 
+    return key.split('').reduce((acc, val) => acc + val.charCodeAt(0), 0) % this.size;
+    /////OR/////
+    let chars = key.split('');
+    let aggVal = chars.reduce((acc, val) => acc + val.charCodeAt(0), 0);
+    return aggVal % this.size;
+  }
+
+  set(key, value){
+    let hash = this.hash(key);
+    if(! this.map[hash]) {this.map[hash] = [];}
+    this.map[hash].push({[key]:value});
+  }
+
+  has(value){
+    let hash = this.hash(value);
+    return this.map[hash].contains(value);
+  }
+}
+
+let myHash = new HashMap(6);
+myHash.set('John', 'Dad');
+myHash.set('Cathy', 'Mom');
+myHash.set('Zach', 'Son');
+myHash.set('Allie', 'Daughter');
+
+console.log('util.inspect(myHash, {showHidden: false, depth:null}));
+```
