@@ -69,3 +69,80 @@ myHash.set('Allie', 'Daughter');
 
 console.log(util.inspect(myHash, {showHidden: false, depth:null}));
 ```
+
+## React Demo
+- Remember to break down problems into the smallest pieces
+- Target groups, then find subgroups
+- Start video around 12pm
+- value props are things
+- function method/props
+- children props
+- When methods are inside classes, they must be arrow functions in order to bind
+- Reminder, !! makes things boolean
+
+## Routing Demo
+- Add react-router-dom dependency
+
+on index.js add...
+```js
+import {BrowserRouter} from 'react-router-dom';
+
+function Main() {
+  return(
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  )
+}
+```
+- Everything inside of app now has the ability to do routing
+
+header.js file
+```js
+import React from 'react';
+import {Link} from 'react-router-dom';
+
+const Header = (props) => {
+  return (
+    <header>
+    <nav>
+    <ul>
+    <li><Link to="/">Home</Link></li>
+    <li><Link to="/stuff">Stuff</Link></li>
+    </header>
+  )
+}
+```
+- Would then include header in the app
+app.js
+```js
+import React from "react";
+import {Route} from 'react-router-dom';
+import Header from "./header";
+
+const Home = () => <h1>Home Page!</h1>;
+const Stuff = () => <h1>Stuff goes here...</h1>;
+
+class App extends React.Component {
+  render() {
+    return (
+      <>
+        <Header />
+        <main>
+          <Route exact path="/" component={Home}/>
+          <Route exact path="/stff" component={Stuff}/>
+        </main>
+      </>
+    )
+  }
+}
+
+```
+- JAM Stack is JavaScript, APIs, and Markup
+
+## Lab
+- Make a new folder for the if component. Use it to do stuff
+- If it's great, you could put it on npm
+- Modal will either be rendering or not
+- Look at yesterday's star wars demo to figure out how to create the decks and cards
+- For weekend project, will need to inspect the existing city explorer to grab CSS and look at API calls
