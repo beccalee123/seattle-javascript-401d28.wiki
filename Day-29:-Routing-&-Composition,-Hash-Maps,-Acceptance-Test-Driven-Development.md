@@ -67,5 +67,5 @@ myHash.set('Cathy', 'Mom');
 myHash.set('Zach', 'Son');
 myHash.set('Allie', 'Daughter');
 
-console.log('util.inspect(myHash, {showHidden: false, depth:null}));
+console.log(util.inspect(myHash, {showHidden: false, depth:null}));
 ```
