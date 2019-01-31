@@ -9,3 +9,6 @@
   - Develop
   - Deliver, then repeat
 - Tests earlier
+
+## Recursion:
+- Check this out for good practice: https://www.geeksforgeeks.org/recursion/
