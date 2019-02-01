@@ -24,3 +24,9 @@
 - We DON'T need to code out the page where you enter the server site. JUST the pages where you enter the city and the page that renders results
 - Convert templates into components
 - Will want to reference the superagent SWAPI demo and the decks & cards demo
+- Must work locally on this lab (cannot work on sandbox)
+- Need to install create-react-app (`npm i -g create-react-app`)
+- In folder you want to work in, enter `create-react-app city-explorer` to creat the react app
+- You'll get a list of commands you can use. DON'T use `npm run eject` for now
+- When we deploy, we'll use the AWS. Find the @johnfellows package on aws to find all the info (including ENV file requirements). Backup plan (only if this doesn't work) is to use S3 buckets
+- Must keep styling and must use corresponding markup
