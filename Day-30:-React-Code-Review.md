@@ -12,8 +12,15 @@
 - Video starts at 10:54am
 - With React needs to know about anything with state to be able to map to the DOM. If you're mapping over things and creating things into existence, it needs to know the id so that when you change data it'll update. Otherwise, it wouldn't be able to track changes
 
-### Whiteboard solution
+## Whiteboard solution
 - Video starts at 11:28am
+- See also... https://repl.it/@johncokos/array-subs
+- Can fork the above and try returning an array. This will help clarify how it works
 
-### Modals:
+## Modals:
 - Solution code: https://codesandbox.io/s/p5x007ykxm
+
+## Lab:
+- We DON'T need to code out the page where you enter the server site. JUST the pages where you enter the city and the page that renders results
+- Convert templates into components
+- Will want to reference the superagent SWAPI demo and the decks & cards demo
