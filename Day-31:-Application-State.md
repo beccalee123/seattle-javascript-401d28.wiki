@@ -38,14 +38,12 @@ store > person-reducer.js
 let initialState = { name: "Sam Sample" };
 
 export default(state = initialState, action) => {
-  let (type.payload) = action;
+  let {type, payload} = action;
   switch(type) {
     case 'CHANGE':
-      console.log('Change the name', payload);
-      return state;
+      return {...state, name: payload};
     case 'RESET':
-      console.log('Reset the name');
-      return state;
+      return initialState;
     default:
       return state;
   }
@@ -77,13 +75,22 @@ app.js
 import React from 'react';
 
 import Name from './components/name.js';
+import Changer from './components/changer.js';
+import Person from './components/person.js';
 
 class App extends React.Component {
   render() {
     //old way
     return <Name name="John">;
+    
     // new way
-    return <Name/>
+    return(
+      <>
+        <Name/>
+        <Person/>
+        <Changer/>
+      </>
+    );
 
   }
 }
@@ -95,18 +102,85 @@ components > name.js
 import React from 'react';
 import {connect} from 'react-redux';
 
-const Name = (props) => {
-  return(
-    <h1>{props.person.name}</h1>;
-  )
+class Name extends React.Component {
+  constructor(props){
+    super(props);
+    this.state = {
+      city: 'Seattle',
+    };
+  }
+  render() {
+    return(
+      <>
+        <h1>{this.props.cheese.name}</h1>
+        <h2>{this.state.city}</h2>
+    );
+  }
 }
-
 const mapStateToProps = state => ({
-  person: state.person,
+  cheese: state.person,
 });
 
 export default connect(mapStateToProps)(Name);
 ```
+changer.js
+```js
+import React from 'react';
+import {connect} from 'react-redux';
+
+import {changeName, resetName} from '../store/person-actions.js';
+
+const Changer = (props) => {
+  return(
+    <section>
+      <button onClick={() => props.handleChange('John')}>Change</button>
+      <button onClick={() => props.handleReset()}>Reset</button>
+    </section>
+  );
+};
+
+const mapDispatchToProps = (dispatch, getState) => ({
+  handleChange: (name) => dispatch(changeName(name)),
+  handleReset: () => dispatch(resetName()),
+});
+
+export default connet(undefined, mapDispatchToProps)(Changer);
+```
+store > person.actions.js
+```js
+export const changeName = (payload) => {
+  return{
+    type: 'CHANGE',
+    payload: payload,
+  };
+};
+
+export const restName = () => {
+  return{
+    type: 'RESET',
+  };
+};
+```
+person.js
+```js
+import React from 'react';
+import {connect} from 'react-redux';
+
+class Name extends React.Component {
+  render() {
+    return(
+      <>
+        <h5>{this.props.person.name}</h5>
+    );
+  }
+}
+const mapStateToProps = state => ({
+  person: state.person,
+});
+
+export default connect(mapStateToProps)(Person);
+```
+
 - the store file always looks the same, but you can add more stuff to it
 - Actions can go into any file and make changes
 - Almost none of the files require each other
