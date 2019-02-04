@@ -22,6 +22,7 @@
 - bring in react-redux and redux
 - reducers are activities we perform to change data. For example, if the user clicks a button, it triggers a function that triggers a reducer 
 - Reducer ends up being a function
+
 store > index.js
 ```js
 import(createStore, combineReducers, applyMiddleware) from 'redux';
