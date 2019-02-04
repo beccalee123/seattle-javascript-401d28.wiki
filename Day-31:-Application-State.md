@@ -76,7 +76,7 @@ app.js
 ```js
 import React from 'react';
 
-import Name from './components/name.js`;
+import Name from './components/name.js';
 
 class App extends React.Component {
   render() {
