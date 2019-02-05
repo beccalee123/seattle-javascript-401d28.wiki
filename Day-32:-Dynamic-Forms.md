@@ -19,4 +19,33 @@
 
 ## Demo
 - Redux forms starts around 11:15am
-- 
+- React json schema form demo starts around 12:30pm
+
+
+Create a schema.json file
+```js
+import React from 'react';
+import JsonSchemaForm from 'react-jsonschema-form';
+
+import schema from './schema.json';
+
+const uiSchema = {
+  _id: {'ui:widget': 'hidden'},
+  __v: {'ui:widget': 'hidden'}
+}
+
+const Form = (props) => {
+  const _handSubmit = data => {
+    props.onSubmit(data.formData);
+  }
+  return(
+    <JsonSchemaForm
+      schema = {schema}
+      uiSchema = {uiSchema}
+      onSubmit = {props.onSubmit}
+    />
+  )
+}
+export default Form;
+```
+- this brings in the library, brings in the schema, brings in UI schema to hide fields, then render using library
