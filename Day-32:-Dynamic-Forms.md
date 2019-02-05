@@ -15,7 +15,7 @@
 - Redux form and JSONschema form are both widely used (the latter requires less wiring). \
 - We'll be using the jsonschema form in lab today.
 
-** Once we find what works for use, good to create our own boilerplate for React and Redux **
+** Once we find what works for us, good to create our own boilerplate for React and Redux **
 
 ## Demo
 - Redux forms starts around 11:15am
