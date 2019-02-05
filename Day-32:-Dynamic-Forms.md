@@ -8,3 +8,15 @@
 - Actions/reducers must care about the same payload to work correctly
 - Code review video starts at 9:52am
 - The connect function makes the store work?
+
+## Dynamic Forms
+- The internet is basically a series of need and have
+- Forms are the number one way someone can ask for information on the internet
+- Redux form and JSONschema form are both widely used (the latter requires less wiring). \
+- We'll be using the jsonschema form in lab today.
+
+** Once we find what works for use, good to create our own boilerplate for React and Redux **
+
+## Demo
+- Redux forms starts around 11:15am
+- 
