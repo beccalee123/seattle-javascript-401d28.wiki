@@ -49,3 +49,8 @@ const Form = (props) => {
 export default Form;
 ```
 - this brings in the library, brings in the schema, brings in UI schema to hide fields, then render using library
+
+## Lab
+- Can use array index in place of id for now
+- Use the provided server
+- Recommend that we do the UML first
