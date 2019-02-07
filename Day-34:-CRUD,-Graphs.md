@@ -60,3 +60,6 @@ See video: starting around 11:40am
 - Files here: https://github.com/codefellows/seattle-javascript-401d19/tree/master/51-extra-graphs/src
 - No languages have graph classes. We have to create our own.
 - A neighbor is any node that can be accessed with one step
+- The BFS uses a set (like a hashmap with just keys) to store nodes that have been visited
+  - This set helps us avoid infinite looping
+  - 
