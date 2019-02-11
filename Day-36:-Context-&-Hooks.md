@@ -21,6 +21,7 @@ export default (props) => {
       {
         (context) => {
           console.log(context);
+          const styles = {context}
           return (
             <div>
               <h1>{context.title}</h1>
@@ -67,3 +68,10 @@ export default SettingsProvider
 - then would import SettingsContext into app file and wrap components in the return statement with <SettingsContext></SettingsContext>
 - Any components nested in SettingsContext in the render will be seen as children
 - Technically, you COULD use both context and redux, but it would be poor form. The exception would be using something like reduxForms. You could have that do its own redux thing and then you could do the rest of your work with context. Basically, 3rd party libraries are the exception to the rule.
+
+## Lab
+- We'll make a brand new app today
+- Increment or decrement will change the global state that counter is showing
+- We'll use context!
+- We'll also use css in js
+- See video for design challenge (if you choose to accept it)
