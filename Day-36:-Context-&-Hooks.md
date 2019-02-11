@@ -24,7 +24,7 @@ export default (props) => {
           return (
             <div>
               <h1>{context.title}</h1>
-              <button onClick={() => context.changeTitleTo('John's Website');}>Change Title</button>
+              <button onClick={() => context.changeTitleTo('John\'s Website');}>Change Title</button>
             </div>
           );
         }
