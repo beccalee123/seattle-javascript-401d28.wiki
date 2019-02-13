@@ -10,3 +10,5 @@
 - John will share testing files later
 
 ## Demo
+- Starts around 10:40am
+- Will need to bring in socket.io-client
