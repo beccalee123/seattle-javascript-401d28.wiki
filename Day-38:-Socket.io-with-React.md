@@ -12,3 +12,5 @@
 ## Demo
 - Starts around 10:40am
 - Will need to bring in socket.io-client
+- The rest of demo starts at 11:45am
+
