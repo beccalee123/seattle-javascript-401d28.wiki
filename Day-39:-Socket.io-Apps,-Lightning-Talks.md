@@ -23,8 +23,10 @@
 - Started around 11?
 - API Server:
   - Can do DB ops & CRUD
+  - Will be deployed to Heroku
 - Q Server:
   - Hears things and sends them back out. Zero logic
+  - Will be deployed to Heroku
 - React:
   - Shows stuff
   - Logger can be added to React
@@ -34,7 +36,31 @@
 - Best to not put Q work in API routes because all it's supposed to do is control stuff
 - API server now brings in Q server as a library
 - We'll be making a React app that does what logger does (except in our browser, not in the terminal)
-
+- React demo starts around 11:45am
+- 
 
 ## Lab
 - Get API Server and Q Server working
+- Chat app will be refactored for the weekend lab
+- Get Q server working, get API server working, then deploy your own
+- John will post demo code
+- Server only needs publisher file
+
+API Server:
+- Needs publisher file from Q
+- Index.js needs to require the publisher file
+- Index.js needs to set that Global.Q = new publisher
+- Models.js needs to have an on each CRUD op, publish event, to the q with payload
+- .ENV needs Q_SERVER= in it
+- Deploy to Heroku
+
+Q Server:
+- Deploy to Heroku
+- In server.js or index.js:
+- Makes a new queue called database or something similar (needs to match the event name in model.js server file)
+- Monitor (CRUD)
+- Can either use our own Q server or the solution code
+
+React-App
+- .ENV has REACT_APP_Q
+- Will need to deploy to AWS at the end
