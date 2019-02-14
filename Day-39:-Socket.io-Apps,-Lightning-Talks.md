@@ -9,9 +9,8 @@
   - Fast interactions feel instant
   - Slower interactions feel responsive
 - It's a generic way for components to suspend rendering while they load asynchronously actions
-- Basically it can pre-load info that can be rendered as the user needs it (i.e. Abramov's demo where he has a movie page hidden behind the one he's rendering, so it always has one loaded and one ready to display)
+- Basically, it can pre-load info that can be rendered as the user needs it (i.e. Abramov's demo where he has a movie page hidden behind the one he's rendering, so it always has one loaded and one ready to display). Dan's example uses eager loading and makes it way easier.
 - Dan's conference talk: https://www.youtube.com/watch?v=6g3g0Q_XVb4
-- Sandbox link: 
 
 ## React Hooks - Side Effects
 - 
