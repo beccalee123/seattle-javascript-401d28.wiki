@@ -64,3 +64,4 @@ Q Server:
 React-App
 - .ENV has REACT_APP_Q
 - Will need to deploy to AWS at the end
+- Need subscriber file
