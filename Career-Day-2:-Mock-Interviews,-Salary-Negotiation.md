@@ -4,3 +4,6 @@
 - On interviews, doesn't hurt to ask about office attire
 - Good to figure out what people wear there and go a step or two up from that
 
+## Interviewing
+- It doesn't matter which company on the list we choose for our qualifying interview
+- 
