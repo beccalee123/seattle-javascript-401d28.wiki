@@ -26,5 +26,16 @@
 - Fairly simple to integrate
 - It won't likely break the app if something isn't working, but it will give you an ouput of where your errors are
 - Likely has fallen out of favor due to just the trust that Microsoft has over something that has been created by a person. Flow may be easier to use, but may still fall our of favor because of this
+- Basically Jest for types
+- 
 
 ## TypeScript 
+- Scripting languages are run in an environment, which will in turn run machine code
+- Typescript is not a scripting language. When it runs it transpiles into JS. It's a superset of JS
+- Developed in 2012, supposed by modes editors and IDEs by 2014
+- Thought to be a way of optimizing the language (this is a point of contention)
+- Used to ensure that your large code bases have a layer of protection
+- Helps avoid debugging
+- Slower than JS because it has to compile to code
+
+## Hooks Effects
