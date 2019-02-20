@@ -1,0 +1,11 @@
+## Resources:
+- todo mvc helps you select a framework: http://todomvc.com/
+- top 10 javascript frameworks: https://geekflare.com/best-javascript-frameworks/
+- top 10 php frameworks: https://stackify.com/php-frameworks-development/
+- wordpress: https://wordpress.org/
+- angular: https://angular.io/
+- vue: https://vuejs.org/
+- backbone: https://backbonejs.org/
+- ember: https://www.emberjs.com/
+- knockout: https://knockoutjs.com/
+- laravel (php): https://stackify.com/php-frameworks-development/#post-21345-_1wuafqadv8v
